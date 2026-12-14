@@ -57,6 +57,19 @@ export default function Header() {
     return () => document.removeEventListener("click", onClick, true);
   }, []);
 
+  // The open menu covers the page, so Escape or a tap outside it closes it.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const onPress = (e) => !e.target.closest("header") && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPress);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPress);
+    };
+  }, [open]);
+
   return (
     <>
       <div className="prog" ref={progressRef} aria-hidden="true" />
@@ -86,7 +99,6 @@ export default function Header() {
               aria-controls="menu"
               onClick={() => setOpen(!open)}
             >
-              <span />
               <span />
               <span />
             </button>

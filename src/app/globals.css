@@ -26,15 +26,17 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:1p
 /* hover, as on the previous site: the arrow spins in and nudges the mark along */
 .logo-arrow{width:0;height:20px;object-fit:contain;opacity:0;margin-right:-2px;transform:rotate(480deg);transition:width .35s,opacity .35s,transform .35s}
 .logo:is(:hover,:focus-visible) .logo-arrow{width:30px;opacity:1;transform:none}
-.burger{background:none;border:0;cursor:pointer;width:44px;height:36px;position:relative;color:var(--blue)}
-.burger span{position:absolute;left:4px;right:4px;height:3px;background:currentColor}
-.burger span:nth-child(odd){transition:top .2s .1s,transform .1s}
-.burger span:nth-child(2){transition:transform .15s .1s}
-.burger span:nth-child(1){top:8px}.burger span:nth-child(2){top:16px}.burger span:nth-child(3){top:24px}
-.burger[aria-expanded=true] span:nth-child(1){top:16px;transform:rotate(45deg)}
-.burger[aria-expanded=true] span:nth-child(odd){transition:top .2s,transform .2s .1s}
-.burger[aria-expanded=true] span:nth-child(2){transform:scaleX(0);transition:transform .15s}
-.burger[aria-expanded=true] span:nth-child(3){top:16px;transform:rotate(-45deg)}
+/* menu button: a ringed circle with two fine lines, the lower one shorter until used; fills and crosses when open */
+.burger{width:42px;height:42px;border-radius:50%;border:1px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer;position:relative;transition:background .3s,color .3s,scale .2s}
+.burger:active{scale:.92}
+.burger span{position:absolute;right:11px;width:18px;height:1.5px;border-radius:2px;background:currentColor;transition:top .25s .15s,rotate .25s,width .3s}
+.burger span:nth-child(1){top:16px}
+.burger span:nth-child(2){top:23px;width:11px}
+.burger:is(:hover,:focus-visible) span{width:18px}
+.burger[aria-expanded=true]{background:var(--blue);color:var(--cream)}
+.burger[aria-expanded=true] span{top:19.5px;width:18px;transition:top .25s,rotate .25s .2s,width .3s}
+.burger[aria-expanded=true] span:nth-child(1){rotate:45deg}
+.burger[aria-expanded=true] span:nth-child(2){rotate:-45deg}
 .menu{display:grid;grid-template-rows:0fr;visibility:hidden;border-top:0 solid var(--blue);background:var(--cream);transition:grid-template-rows .35s cubic-bezier(.4,0,.2,1),border-top-width .35s,visibility .35s}
 .menu>.wrap{width:100%;min-height:0;overflow:hidden}
 .menu.open{grid-template-rows:1fr;visibility:visible;border-top-width:1px}
@@ -679,3 +681,23 @@ html.js .ft-right.rv:not(.in){transform:translateX(50px)}
 
 /* the footer blocks slide in from the sides; keep them from widening the page */
 .ft{overflow-x:clip}
+
+/* phones: the work highlights pin and stack (CardStack.js adds the depth) */
+@media(max-width:759px){
+  /* flex, not grid: a sticky grid item could only move inside its own row */
+  #highlights .grid.stack{display:flex;flex-direction:column;gap:32px}
+  /* the margins make every card let go at the same moment, keeping the stack intact */
+  .stack>a{position:sticky;top:calc(var(--top) + var(--i)*14px);margin-bottom:calc((3 - var(--i))*14px)}
+  .stack>a{--top:86px}
+  .stack>a:nth-child(1){--i:0}
+  .stack>a:nth-child(2){--i:1}
+  .stack>a:nth-child(3){--i:2}
+  .stack>a:nth-child(4){--i:3}
+  .stack::after{content:"";height:8svh}
+  #highlights .stack figure{max-height:calc(100svh - 150px);transform-origin:50% 0;box-shadow:0 -8px 24px rgba(0,20,60,.18)}
+}
+
+/* the menu drops over the page instead of pushing it down */
+.menu{position:absolute;top:100%;left:var(--gutter);right:var(--gutter);max-height:calc(100svh - 100%);overflow-y:auto;border-bottom:0 solid var(--blue)}
+.menu.open{border-bottom-width:1px;box-shadow:0 24px 40px rgba(0,20,60,.16)}
+@media(min-width:600px){.menu{border-inline:1px solid var(--blue)}}

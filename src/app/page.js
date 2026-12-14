@@ -6,6 +6,7 @@ import { focusStyle, imgSrc } from "@/components/ProjectCard";
 import { Arrow } from "@/components/icons";
 import { getProject } from "@/lib/projects";
 import { SERVICES } from "@/lib/site";
+import CardStack from "@/components/CardStack";
 
 const HIGHLIGHTS = [
   "5am-adidas-x-lionel-messi",
@@ -34,7 +35,7 @@ export default function HomePage() {
               </span>
             </Link>
           </div>
-          <div className="grid">
+          <CardStack>
             {HIGHLIGHTS.map((slug) => {
               const project = getProject(slug);
               return (
@@ -50,7 +51,7 @@ export default function HomePage() {
                 </Link>
               );
             })}
-          </div>
+          </CardStack>
         </div>
       </section>
 
