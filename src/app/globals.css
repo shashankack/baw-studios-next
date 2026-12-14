@@ -42,7 +42,7 @@ header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:1p
 .menu a:last-child{border-bottom:0}
 
 /* hero */
-.hero{border-bottom:1px solid var(--blue);display:grid;place-items:center;aspect-ratio:9/16;max-height:calc(100svh - 70px);overflow:hidden;position:relative}
+.hero{width:100%;border-bottom:1px solid var(--blue);display:grid;place-items:center;aspect-ratio:9/16;max-height:calc(100svh - 70px);overflow:hidden;position:relative}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
 @media(min-width:760px){.hero{aspect-ratio:auto;max-height:none;height:clamp(560px,88vh,880px)}.hero video{object-fit:cover;object-position:50% 50%}}
 .hero .amp{color:var(--cream);width:clamp(90px,13.5vw,160px);animation:bob 5s ease-in-out infinite;translate:0 var(--py,0px)}
