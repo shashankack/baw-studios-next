@@ -676,3 +676,6 @@ html.js .ft-right.rv:not(.in){transform:translateX(50px)}
 .contact-grid .result .mono{font-size:13px;margin:0}
 .contact-grid .phone{margin-top:clamp(28px,3vw,48px)}
 .contact-grid .phone .bigmail{margin-bottom:0}
+
+/* the footer blocks slide in from the sides; keep them from widening the page */
+.ft{overflow-x:clip}
