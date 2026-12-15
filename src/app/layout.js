@@ -3,11 +3,13 @@ import Header from "@/components/Header";
 import RevealEffects from "@/components/RevealEffects";
 import SiteFooter from "@/components/SiteFooter";
 import SmoothScroll from "@/components/SmoothScroll";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 export const metadata = {
   title: {
-    default: "BAW Studio – Building brands for those who are bored of blending in",
+    default:
+      "BAW Studio – Building brands for those who are bored of blending in",
     template: "%s – BAW Studio",
   },
   description:
@@ -22,9 +24,14 @@ export default function RootLayout({ children }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* Runs before first paint so reveal-on-scroll content does not flash. */}
-        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: 'document.documentElement.classList.add("js")',
+          }}
+        />
       </head>
       <body>
+        <Analytics />
         <Header />
         <div className="frame">
           <main id="top">{children}</main>
@@ -32,7 +39,6 @@ export default function RootLayout({ children }) {
         </div>
         <RevealEffects />
         <SmoothScroll />
-        <Analytics />
       </body>
     </html>
   );
