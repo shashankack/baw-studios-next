@@ -3,7 +3,6 @@ import Header from "@/components/Header";
 import RevealEffects from "@/components/RevealEffects";
 import SiteFooter from "@/components/SiteFooter";
 import SmoothScroll from "@/components/SmoothScroll";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 export const metadata = {
